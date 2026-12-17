@@ -2,13 +2,25 @@
 
 Typed HTMX integration for Astro — request parsing, response helpers, fragment detection, and sensible defaults.
 
-**Requires:** `output: 'server'` or `'hybrid'` in your Astro config. Middleware, request headers, and dynamic responses all require SSR.
+Requires Astro 5 and server rendering for routes that read HTMX headers.
 
 ## Installation
 
+The [npm package named `astro-htmx`](https://www.npmjs.com/package/astro-htmx) belongs to another project. Build this integration from source with Git and Bun. Start in your Astro app’s root directory.
+
 ```bash
-bun add astro-htmx
+app="$PWD"
+src="$(mktemp -d)"
+git clone --depth 1 https://github.com/erickarnis/astro-htmx.git "$src"
+cd "$src"
+bun install --frozen-lockfile
+bun run build
+bun pm pack --filename "$app/astro-htmx.tgz"
+cd "$app"
+bun add ./astro-htmx.tgz
 ```
+
+Commit `astro-htmx.tgz` with your app’s `package.json` and lockfile. Bun uses that local archive on fresh installs.
 
 ## Setup
 
